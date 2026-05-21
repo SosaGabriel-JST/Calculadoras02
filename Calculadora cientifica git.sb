@@ -1,0 +1,357 @@
+GraphicsWindow.Width = 315
+GraphicsWindow.Height = 600
+GraphicsWindow.BackgroundColor = "Gray"
+GraphicsWindow.CanResize = "False"
+GraphicsWindow.Title = "Calculator"
+
+GraphicsWindow.PenColor = "Black"
+GraphicsWindow.DrawRectangle(5, 5, 305, 590)
+
+GraphicsWindow.BrushColor = "Gray"
+GraphicsWindow.FillRectangle(20, 40, 275, 50)
+GraphicsWindow.DrawRectangle(20, 40, 275, 50)
+
+GraphicsWindow.BrushColor = "Gray"
+GraphicsWindow.FillRectangle(20, 110, 275, 420)
+GraphicsWindow.DrawRectangle(20, 110, 275, 420)
+
+b1  = Controls.AddButton("SHIFT", 25, 130)
+Controls.SetSize(b1, 35, 20)
+b2  = Controls.AddButton("ALPHA", 65, 130)
+Controls.SetSize(b2, 35, 20)
+b3  = Controls.AddButton("MODE", 175, 130)
+Controls.SetSize(b3, 35, 20)
+b4  = Controls.AddButton("ON", 240, 130)
+Controls.SetSize(b4, 35, 20)
+b5  = Controls.AddButton("CALC", 25, 160)
+Controls.SetSize(b5, 35, 20)
+b6  = Controls.AddButton("dx", 65, 160)
+Controls.SetSize(b6, 35, 20)
+b7  = Controls.AddButton("x^-1", 205, 160)
+Controls.SetSize(b7, 35, 20)
+b8  = Controls.AddButton("log", 240, 160)
+Controls.SetSize(b8, 35, 20)
+b9  = Controls.AddButton("sqrt", 65, 185)
+Controls.SetSize(b9, 35, 20)
+b10 = Controls.AddButton("x^2", 105, 185)
+Controls.SetSize(b10, 35, 20)
+b11 = Controls.AddButton("x^n", 145, 185)
+Controls.SetSize(b11, 35, 20)
+b12 = Controls.AddButton("log", 185, 185)
+Controls.SetSize(b12, 35, 20)
+b13 = Controls.AddButton("ln", 240, 185)
+Controls.SetSize(b13, 35, 20)
+b14 = Controls.AddButton("(-)", 25, 210)
+Controls.SetSize(b14, 35, 20)
+b15 = Controls.AddButton("hyp", 65, 210)
+Controls.SetSize(b15, 35, 20)
+b16 = Controls.AddButton("sin", 105, 210)
+Controls.SetSize(b16, 35, 20)
+b17 = Controls.AddButton("cos", 145, 210)
+Controls.SetSize(b17, 35, 20)
+b18 = Controls.AddButton("tan", 185, 210)
+Controls.SetSize(b18, 35, 20)
+b19 = Controls.AddButton("RCL", 25, 235)
+Controls.SetSize(b19, 35, 20)
+b20 = Controls.AddButton("ENG", 65, 235)
+Controls.SetSize(b20, 35, 20)
+b21 = Controls.AddButton("(", 105, 235)
+Controls.SetSize(b21, 35, 20)
+b22 = Controls.AddButton(")", 145, 235)
+Controls.SetSize(b22, 35, 20)
+b23 = Controls.AddButton("S<>D", 185, 235)
+Controls.SetSize(b23, 35, 20)
+b24 = Controls.AddButton("M+", 240, 235)
+Controls.SetSize(b24, 35, 20)
+b25 = Controls.AddButton("7", 25, 265)
+Controls.SetSize(b25, 35, 25)
+b26 = Controls.AddButton("8", 65, 265)
+Controls.SetSize(b26, 35, 25)
+b27 = Controls.AddButton("9", 105, 265)
+Controls.SetSize(b27, 35, 25)
+b28 = Controls.AddButton("DEL", 145, 265)
+Controls.SetSize(b28, 35, 25)
+b29 = Controls.AddButton("AC", 240, 265)
+Controls.SetSize(b29, 35, 25)
+b30 = Controls.AddButton("4", 25, 295)
+Controls.SetSize(b30, 35, 25)
+b31 = Controls.AddButton("5", 65, 295)
+Controls.SetSize(b31, 35, 25)
+b32 = Controls.AddButton("6", 105, 295)
+Controls.SetSize(b32, 35, 25)
+b33 = Controls.AddButton("x", 145, 295)
+Controls.SetSize(b33, 35, 25)
+b34 = Controls.AddButton("/", 240, 295)
+Controls.SetSize(b34, 35, 25)
+b35 = Controls.AddButton("1", 25, 325)
+Controls.SetSize(b35, 35, 25)
+b36 = Controls.AddButton("2", 65, 325)
+Controls.SetSize(b36, 35, 25)
+b37 = Controls.AddButton("3", 105, 325)
+Controls.SetSize(b37, 35, 25)
+b38 = Controls.AddButton("+", 145, 325)
+Controls.SetSize(b38, 35, 55)
+b39 = Controls.AddButton("-", 240, 325)
+Controls.SetSize(b39, 35, 55)
+b40 = Controls.AddButton("0", 25, 355)
+Controls.SetSize(b40, 35, 25)
+b41 = Controls.AddButton(".", 65, 355)
+Controls.SetSize(b41, 35, 25)
+b42 = Controls.AddButton("x10x", 105, 355)
+Controls.SetSize(b42, 35, 25)
+b43 = Controls.AddButton("Ans", 185, 355)
+Controls.SetSize(b43, 35, 25)
+b44 = Controls.AddButton("=", 225, 355)
+Controls.SetSize(b44, 55, 25)
+
+Box = Controls.AddTextBox(25, 45)
+Controls.SetSize(Box, 255, 35)
+
+pantalla = ""
+ultimoResultado = 0
+
+Sub ActualizarPantalla
+  Controls.SetTextBoxText(Box, pantalla)
+EndSub
+
+Controls.ButtonClicked = botones
+
+Sub botones
+  boton = Controls.LastClickedButton
+  tb = Controls.GetButtonCaption(boton)
+
+  If tb = "0" Then
+    pantalla = Text.Append(pantalla, "0")
+    ActualizarPantalla()
+  EndIf
+  If tb = "1" Then
+    pantalla = Text.Append(pantalla, "1")
+    ActualizarPantalla()
+  EndIf
+  If tb = "2" Then
+    pantalla = Text.Append(pantalla, "2")
+    ActualizarPantalla()
+  EndIf
+  If tb = "3" Then
+    pantalla = Text.Append(pantalla, "3")
+    ActualizarPantalla()
+  EndIf
+  If tb = "4" Then
+    pantalla = Text.Append(pantalla, "4")
+    ActualizarPantalla()
+  EndIf
+  If tb = "5" Then
+    pantalla = Text.Append(pantalla, "5")
+    ActualizarPantalla()
+  EndIf
+  If tb = "6" Then
+    pantalla = Text.Append(pantalla, "6")
+    ActualizarPantalla()
+  EndIf
+  If tb = "7" Then
+    pantalla = Text.Append(pantalla, "7")
+    ActualizarPantalla()
+  EndIf
+  If tb = "8" Then
+    pantalla = Text.Append(pantalla, "8")
+    ActualizarPantalla()
+  EndIf
+  If tb = "9" Then
+    pantalla = Text.Append(pantalla, "9")
+    ActualizarPantalla()
+  EndIf
+  If tb = "." Then
+    pantalla = Text.Append(pantalla, ".")
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "+" Then
+    pantalla = Text.Append(pantalla, " + ")
+    ActualizarPantalla()
+  EndIf
+  If tb = "-" Then
+    pantalla = Text.Append(pantalla, " - ")
+    ActualizarPantalla()
+  EndIf
+  If tb = "x" Then
+    pantalla = Text.Append(pantalla, " * ")
+    ActualizarPantalla()
+  EndIf
+  If tb = "/" Then
+    pantalla = Text.Append(pantalla, " / ")
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "(" Then
+    pantalla = Text.Append(pantalla, "(")
+    ActualizarPantalla()
+  EndIf
+  If tb = ")" Then
+    pantalla = Text.Append(pantalla, ")")
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "(-)" Then
+    pantalla = Text.Append(pantalla, "-")
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "DEL" Then
+    largo = Text.GetLength(pantalla)
+    If largo > 0 Then
+      pantalla = Text.GetSubText(pantalla, 1, largo - 1)
+    EndIf
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "AC" Then
+    pantalla = ""
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "ON" Then
+    pantalla = ""
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "Ans" Then
+    pantalla = Text.Append(pantalla, ultimoResultado)
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "x^2" Then
+    valor = pantalla
+    If valor <> "" Then
+      pantalla = valor * valor
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+  EndIf
+
+  If tb = "sqrt" Then
+    valor = pantalla
+    If valor <> "" Then
+      pantalla = Math.SquareRoot(valor)
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+  EndIf
+
+  If tb = "x^-1" Then
+    valor = pantalla
+    If valor <> "" Then
+      If valor <> 0 Then
+        pantalla = 1 / valor
+        ultimoResultado = pantalla
+      Else
+        pantalla = "Error"
+      EndIf
+      ActualizarPantalla()
+    EndIf
+  EndIf
+
+  If tb = "log" Then
+    valor = pantalla
+    If valor <> "" Then
+      pantalla = Math.Log(valor)
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+  EndIf
+
+  If tb = "ln" Then
+    valor = pantalla
+    If valor <> "" Then
+      pantalla = Math.Log(valor) / Math.Log(2.718281828)
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+  EndIf
+
+  If tb = "sin" Then
+    valor = pantalla
+    If valor <> "" Then
+      pantalla = Math.Sin(Math.GetRadians(valor))
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+  EndIf
+
+  If tb = "cos" Then
+    valor = pantalla
+    If valor <> "" Then
+      pantalla = Math.Cos(Math.GetRadians(valor))
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+  EndIf
+
+  If tb = "tan" Then
+    valor = pantalla
+    If valor <> "" Then
+      pantalla = Math.Tan(Math.GetRadians(valor))
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+  EndIf
+
+  If tb = "x^n" Then
+    pantalla = Text.Append(pantalla, " ^ ")
+    ActualizarPantalla()
+  EndIf
+
+  If tb = "=" Then
+    expresion = pantalla
+
+    posicion = Text.GetIndexOf(expresion, " + ")
+    If posicion > 0 Then
+      parte1 = Text.GetSubText(expresion, 1, posicion - 1)
+      parte2 = Text.GetSubTextToEnd(expresion, posicion + 3)
+      pantalla = parte1 + parte2
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+
+    posicion = Text.GetIndexOf(expresion, " - ")
+    If posicion > 0 Then
+      parte1 = Text.GetSubText(expresion, 1, posicion - 1)
+      parte2 = Text.GetSubTextToEnd(expresion, posicion + 3)
+      pantalla = parte1 - parte2
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+
+    posicion = Text.GetIndexOf(expresion, " * ")
+    If posicion > 0 Then
+      parte1 = Text.GetSubText(expresion, 1, posicion - 1)
+      parte2 = Text.GetSubTextToEnd(expresion, posicion + 3)
+      pantalla = parte1 * parte2
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+
+    posicion = Text.GetIndexOf(expresion, " / ")
+    If posicion > 0 Then
+      parte1 = Text.GetSubText(expresion, 1, posicion - 1)
+      parte2 = Text.GetSubTextToEnd(expresion, posicion + 3)
+      If parte2 <> 0 Then
+        pantalla = parte1 / parte2
+        ultimoResultado = pantalla
+      Else
+        pantalla = "Error"
+      EndIf
+      ActualizarPantalla()
+    EndIf
+
+    posicion = Text.GetIndexOf(expresion, " ^ ")
+    If posicion > 0 Then
+      parte1 = Text.GetSubText(expresion, 1, posicion - 1)
+      parte2 = Text.GetSubTextToEnd(expresion, posicion + 3)
+      pantalla = Math.Power(parte1, parte2)
+      ultimoResultado = pantalla
+      ActualizarPantalla()
+    EndIf
+
+  EndIf
+
+EndSub

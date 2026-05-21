@@ -1,0 +1,222 @@
+'tamaño ventana
+GraphicsWindow.Width = 225
+GraphicsWindow.Height = 310
+
+'color de fondo
+GraphicsWindow.BackgroundColor = "Gray"
+
+'borde del teclado
+GraphicsWindow.PenColor = "Black"
+GraphicsWindow.DrawRectangle(35,90,160,205)
+
+'borde exterior
+GraphicsWindow.DrawRectangle(15,15,200,295)
+
+'boton de maximizar
+GraphicsWindow.CanResize = "no"
+
+'visor de numeros
+caja = Controls.AddTextBox(35,50)
+
+'numeros del teclado
+uno = Controls.AddButton("1",60,100)
+dos = Controls.AddButton("2",90,100)
+tres = Controls.AddButton("3",120,100)
+cuatro = Controls.AddButton("4",60,140)
+cinco = Controls.AddButton("5",90,140)
+seis = Controls.AddButton("6",120,140)
+siete = Controls.AddButton("7",60,180)
+ocho = Controls.AddButton("8",90,180)
+nueve = Controls.AddButton("9",120,180)
+cero = Controls.AddButton("0",60,220)
+punto = Controls.AddButton(".",90,220)
+
+'operadores matematicos
+sumar = Controls.AddButton("+",150,100)
+restar = Controls.AddButton("- ",150,140)
+multiplicar = Controls.AddButton("*",150,180)
+dividir = Controls.AddButton("/",150,220)
+igual = Controls.AddButton("=",120,220)
+
+'boton borra numeros
+limpiar = Controls.AddButton("C",60,260)
+
+'evento del boton
+Controls.ButtonClicked = boton
+
+'variable auxiliar para saber cual fue el operador utilizado
+operadorSuma = 0
+operadorResta = 0
+operadorMultiplica = 0
+operadorDivide = 0
+
+'condiciones del boton
+Sub boton
+  ultimo_boton = Controls.LastClickedButton
+  If ultimo_boton = uno Then
+    boton1()
+  ElseIf ultimo_boton = dos Then
+    boton2()
+  ElseIf ultimo_boton = tres Then
+    boton3()
+  ElseIf ultimo_boton = cuatro Then
+    boton4()
+  ElseIf ultimo_boton = cinco Then
+    boton5()
+  ElseIf ultimo_boton = seis Then
+    boton6()
+  ElseIf ultimo_boton = siete Then
+    boton7()
+  ElseIf ultimo_boton = ocho Then
+    boton8()
+  ElseIf ultimo_boton = nueve Then
+    boton9()
+  ElseIf ultimo_boton = cero Then
+    boton0()
+  ElseIf ultimo_boton = punto Then
+    decimal()
+  ElseIf ultimo_boton = limpiar Then
+    botonLimpiar()
+  ElseIf ultimo_boton = sumar Then
+    suma()
+  ElseIf ultimo_boton = restar Then
+    resta()
+  ElseIf ultimo_boton = multiplicar Then
+    multiplica()
+  ElseIf ultimo_boton = dividir Then
+    divide()
+  ElseIf ultimo_boton = igual Then
+    botonIgual()
+  EndIf
+EndSub
+
+'subrutinas del boton numerico
+Sub boton1
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "1"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton2
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "2"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton3
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "3"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton4
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "4"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton5
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "5"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton6
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "6"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton7
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "7"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton8
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "8"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton9
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "9"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton0
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "0"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub decimal
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "."
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+'subrutina boton borrar
+Sub botonLimpiar
+  Controls.SetTextBoxText(caja, "")
+EndSub
+
+'subrutina boton operaciones
+Sub suma
+  operador1 = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, "")
+  operadorSuma = 1
+EndSub
+
+Sub resta
+  operador1 = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, "")
+  operadorResta = 1
+EndSub
+
+Sub multiplica
+  operador1 = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, "")
+  operadorMultiplica = 1
+EndSub
+
+Sub divide
+  operador1 = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, "")
+  operadorDivide = 1
+EndSub
+
+Sub botonIgual
+  If operadorSuma = 1 Then
+    operador2 = Controls.GetTextBoxText(caja)
+    total = operador1 + operador2
+    Controls.SetTextBoxText(caja, "")
+    Controls.SetTextBoxText(caja, total)
+    operadorSuma = 0
+  EndIf
+
+  If operadorResta = 1 Then
+    operador2 = Controls.GetTextBoxText(caja)
+    total = operador1 - operador2
+    Controls.SetTextBoxText(caja, "")
+    Controls.SetTextBoxText(caja, total)
+    operadorResta = 0
+  EndIf
+
+  If operadorMultiplica = 1 Then
+    operador2 = Controls.GetTextBoxText(caja)
+    total = operador1 * operador2
+    Controls.SetTextBoxText(caja, "")
+    Controls.SetTextBoxText(caja, total)
+    operadorMultiplica = 0
+  EndIf
+
+  If operadorDivide = 1 Then
+    operador2 = Controls.GetTextBoxText(caja)
+    total = operador1 / operador2
+    Controls.SetTextBoxText(caja, "")
+    Controls.SetTextBoxText(caja, total)
+    operadorDivide = 0
+  EndIf
+EndSub
